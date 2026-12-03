@@ -1,120 +1,125 @@
+# GestionVeterinaria
 
-# GestionVeterinaria .NET API
+GestionVeterinaria es una API REST desarrollada con .NET 9 y ASP.NET Core para administrar la información de una clínica veterinaria.
 
-API RESTful desarrollada en .NET 9 con ASP.NET Core para gestionar información de una clínica veterinaria. Permite administrar dueños, mascotas, veterinarios, especialidades, vacunas, servicios médicos, tratamientos e historiales médicos mediante un sistema CRUD completo.
+Permite gestionar dueños, mascotas, veterinarios, especialidades, historiales médicos, vacunas, tratamientos y servicios médicos mediante operaciones CRUD (crear, consultar, modificar y eliminar).
 
----
+> Proyecto desarrollado para la materia de Bases de Datos Avanzadas.
 
-## 🗂️ Arquitectura del Proyecto
+## Tecnologías utilizadas
 
+- **Lenguaje:** C#
+- **Framework:** .NET 9, ASP.NET Core
+- **Base de datos:** LiteDB
+- **Documentación:** Swagger UI
+- **Arquitectura:** por capas (controladores, servicios, DTO, modelos y acceso a datos)
+
+## Arquitectura del proyecto
+
+```text
+GestionVeterinaria
+├── Controllers
+├── Data
+│   ├── LiteDbContext.cs
+│   └── Models
+├── Dtos
+├── Services
+│   ├── Implementations
+│   └── Interfaces
+└── Program.cs
 ```
-📦 GestionVeterinaria
-├─ Controllers
-├─ Data
-│  ├─ LiteDbContext.cs
-│  └─ Models
-├─ Dtos
-├─ Services
-│  ├─ Implementations/
-│  └─ Interfaces/
-├─ Program.cs
+
+- **Controllers:** reciben las peticiones HTTP y devuelven las respuestas.
+- **Services:** contienen la lógica de negocio (interfaces e implementaciones).
+- **Dtos:** definen los datos que entran y salen de la API.
+- **Data:** modelos y acceso a la base de datos LiteDB.
+
+## Funcionamiento general
+
+1. El cliente envía una petición HTTP a un endpoint.
+2. El controlador valida los datos recibidos (DTO).
+3. El servicio aplica la lógica de negocio.
+4. La capa de datos consulta o modifica la base de datos LiteDB.
+5. La API devuelve la respuesta en formato JSON.
+
+## Endpoints principales
+
+| Recurso | Operaciones |
+| --- | --- |
+| `/api/duenos` | Crear, consultar, modificar y eliminar dueños |
+| `/api/mascotas` | Crear, consultar, modificar y eliminar mascotas |
+| `/api/veterinarios` | Gestionar veterinarios |
+| `/api/especialidades` | Gestionar especialidades |
+| `/api/historiales` | Gestionar historiales médicos |
+| `/api/vacunas` | Gestionar vacunas |
+| `/api/tratamientos` | Gestionar tratamientos |
+| `/api/servicios` | Gestionar servicios médicos |
+
+La lista completa y probable de cada endpoint está disponible en Swagger UI al ejecutar el proyecto.
+
+## Ejemplo de uso
+
+**Petición:** `POST /api/mascotas`
+
+```json
+{
+  "nombre": "Luna",
+  "especie": "Perro",
+  "raza": "Labrador",
+  "edad": 3,
+  "duenoId": 1
+}
 ```
 
----
+**Respuesta:** `201 Created`
 
-## ⚙️ Configuración e Instalación
+```json
+{
+  "id": 1,
+  "nombre": "Luna",
+  "especie": "Perro",
+  "raza": "Labrador",
+  "edad": 3,
+  "duenoId": 1
+}
+```
 
-1. **Clona el repositorio**
+## Requisitos previos
+
+- [.NET 9 SDK](https://dotnet.microsoft.com/download)
+
+## Instalación y ejecución
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/Marichat31/GestionVeterinaria.git
+   cd GestionVeterinaria
    ```
-   git clone https://github.com/Marichat31/gestion-veterinaria.git
+
+2. Restaura las dependencias:
+
+   ```bash
+   dotnet restore
    ```
 
-2. **Abre el proyecto**
+3. Ejecuta el proyecto:
 
-3. **Ejecuta la API**
-   ```
+   ```bash
    dotnet run
    ```
 
-4. **Abre Swagger UI** para probar los endpoints:  
-   [https://localhost:5016/swagger](https://localhost:5016/swagger)
+4. Abre Swagger UI en el navegador para probar los endpoints:
 
----
+   ```text
+   https://localhost:PUERTO/swagger
+   ```
 
-## 🚀 Endpoints
+   Reemplaza `PUERTO` por el que aparezca en la consola al ejecutar.
 
-### Dueños
-- GET /api/duenos
-- GET /api/duenos/{id}
-- GET /api/duenos/{id}/mascotas
-- POST /api/duenos
-- PUT /api/duenos/{id}
-- DELETE /api/duenos/{id}
+La base de datos LiteDB se crea automáticamente al iniciar la aplicación.
 
-### Especialidad
-- GET /api/especialidad
-- GET /api/especialidad/{id}
-- POST /api/especialidad
-- PUT /api/especialidad/{id}
-- DELETE /api/especialidad/{id}
+## Autora
 
-### Historiales Médicos
-- GET /api/historialesmedicos
-- GET /api/historialesmedicos/{id}
-- POST /api/historialesmedicos
-- DELETE /api/historialesmedicos/{id}
-- POST /api/historialesmedicos/{historialMedicoId}/servicios/{servicioMedicoId}
-
-### Mascotas
-- GET /api/mascotas
-- GET /api/mascotas/{id}
-- POST /api/mascotas
-- PUT /api/mascotas/{id}
-- DELETE /api/mascotas/{id}
-- POST /api/mascotas/dueño/{idDueño}/mascota/{idMascota}
-
-### Servicios Médicos
-- GET /api/serviciosmedicos
-- GET /api/serviciosmedicos/{id}
-- POST /api/serviciosmedicos
-- PUT /api/serviciosmedicos/{id}
-- DELETE /api/serviciosmedicos/{id}
-
-### Tratamiento
-- GET /api/tratamiento
-- GET /api/tratamiento/{id}
-- POST /api/tratamiento
-- PUT /api/tratamiento/{id}
-- DELETE /api/tratamiento/{id}
-
-### Vacuna
-- GET /api/vacuna
-- GET /api/vacuna/{id}
-- GET /api/vacuna/mascota/{mascotaId}
-- POST /api/vacuna
-- PUT /api/vacuna
-- DELETE /api/vacuna/{id}
-
-### Veterinario
-- GET /api/veterinario
-- GET /api/veterinario/{id}
-- GET /api/veterinario/{id}/especialidades
-- POST /api/veterinario
-- PUT /api/veterinario/{id}
-- DELETE /api/veterinario/{id}
-
----
-
-
-## 👨‍💻 Autores
-
-**Nombre:** Maria Juarez
-
-**Nombre:** Omar Garcia
-
-**Materia:** Bases de datos Avanzadas
-
-**Profesor:** Neira Sanchez Rojas
-
-**Institución:** Novauniversitas   
-
+**Maria Juarez Matias**
+[LinkedIn](https://www.linkedin.com/in/maria-juárez-matías-744219426) · matiasmaria932004@gmail.com
